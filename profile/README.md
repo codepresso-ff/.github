@@ -40,12 +40,10 @@ flowchart TB
   D{{대표 · 매니저<br/>참여 결정}}
   subgraph POST[결정 후 · 팀별 작성]
     direction LR
-    S4[STEP 04<br/>작성 · 통합<br/>A05~A08] --> S5[STEP 05<br/>숫자 검증<br/>A09] --> S6[STEP 06<br/>제출 검수<br/>A10] --> S7[STEP 07<br/>회고<br/>A11]
+    S4[STEP 04<br/>작성 · 통합<br/>A05~A08] --> S5[STEP 05<br/>숫자 검증<br/>A09] --> S6[STEP 06<br/>제출 검수<br/>A10] --> S7[STEP 07<br/>회고 → 회고 DB<br/>A11]
   end
   S0 -. 확정 값만 .-> PRE
   PRE --> D --> POST
-  S0 -. 확정 값만 .-> POST
-  POST -. 회고 DB .-> S0
 ```
 
 | STEP | Agent | 하는 일 | 사람이 정하는 곳 |
