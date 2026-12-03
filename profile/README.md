@@ -31,19 +31,21 @@
 ## 한 흐름: STEP 00 ~ 07
 
 ```mermaid
-flowchart LR
-  S0[(STEP 00<br/>기업 공통 DB<br/>LLM Wiki)]
-  S1[STEP 01<br/>공고 선별<br/>A01·A12·A13]
-  S2[STEP 02<br/>자격 검토<br/>A02·A03]
-  S3[STEP 03<br/>RFP 분석<br/>A04]
+flowchart TB
+  S0[(STEP 00 · 기업 공통 DB<br/>LLM Wiki)]
+  subgraph PRE[결정 전 · 매일 자동]
+    direction LR
+    S1[STEP 01<br/>공고 선별<br/>A01·A12·A13] --> S2[STEP 02<br/>자격 검토<br/>A02·A03] --> S3[STEP 03<br/>RFP 분석<br/>A04]
+  end
   D{{대표 · 매니저<br/>참여 결정}}
-  S4[STEP 04<br/>작성 · 통합<br/>A05~A08]
-  S5[STEP 05<br/>숫자 검증<br/>A09]
-  S6[STEP 06<br/>제출 검수<br/>A10]
-  S7[STEP 07<br/>회고<br/>A11]
-  S1 --> S2 --> S3 --> D --> S4 --> S5 --> S6 --> S7
-  S0 -. 확정 값만 .-> S2 & S4 & S5
-  S7 -. 회고 DB .-> S0
+  subgraph POST[결정 후 · 팀별 작성]
+    direction LR
+    S4[STEP 04<br/>작성 · 통합<br/>A05~A08] --> S5[STEP 05<br/>숫자 검증<br/>A09] --> S6[STEP 06<br/>제출 검수<br/>A10] --> S7[STEP 07<br/>회고<br/>A11]
+  end
+  S0 -. 확정 값만 .-> PRE
+  PRE --> D --> POST
+  S0 -. 확정 값만 .-> POST
+  POST -. 회고 DB .-> S0
 ```
 
 | STEP | Agent | 하는 일 | 사람이 정하는 곳 |
